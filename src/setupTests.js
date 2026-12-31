@@ -3,3 +3,9 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+
+// jsdom has no media queries or viewport scrolling.
+window.matchMedia = query => ({
+  media: query, matches: false, addListener: jest.fn(), removeListener: jest.fn()
+});
+window.scrollTo = jest.fn();

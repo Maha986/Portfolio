@@ -1,5 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from "react";
-import Preloader from "./components/Pre";
+import React, { Suspense, lazy } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home/Home";
 import Footer from "./components/Footer";
@@ -17,9 +16,10 @@ import { AnimatePresence } from "framer-motion";
 import ScrollToTop from "./components/ScrollToTop";
 import "./style.css";
 import "./App.css";
+import Projects from "./components/Projects/Projects";
 
 const About = lazy(() => import("./components/About/About"));
-const Projects = lazy(() => import("./components/Projects/Projects"));
+
 const Resume = lazy(() => import("./components/Resume/ResumeNew"));
 
 function AnimatedRoutes() {
@@ -29,7 +29,7 @@ function AnimatedRoutes() {
       <Suspense fallback={<div className="route-fallback" />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageFade><Home /></PageFade>} />
-          <Route path="/project" element={<PageFade><Projects /></PageFade>} />
+          <Route path="/project" element={<Projects />} />
           <Route path="/about" element={<PageFade><About /></PageFade>} />
           <Route path="/resume" element={<PageFade><Resume /></PageFade>} />
           <Route path="*" element={<Navigate to="/" />} />
@@ -40,22 +40,11 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  const [load, setLoad] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoad(false);
-    }, 1100);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <Router>
-      <Preloader load={load} />
       <Cursor />
       <ScrollProgress />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
+      <div className="App" id="scroll">
         <Navbar />
         <ScrollToTop />
         <AnimatedRoutes />

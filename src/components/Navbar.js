@@ -33,10 +33,10 @@ function NavBar() {
 
   function goContact() {
     setOpen(false);
-    navigate("/");
+    if (!document.getElementById("contact")) navigate("/");
     setTimeout(() => {
       const el = document.getElementById("contact");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }, 150);
   }
 
